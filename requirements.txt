@@ -1,0 +1,6 @@
+anthropic
+pydantic
+numpy
+sentence-transformers
+python-dotenv
+pytest

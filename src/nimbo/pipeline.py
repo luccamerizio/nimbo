@@ -12,17 +12,17 @@ def run(question: str) -> dict:
     top1 = hits[0][1] if hits else 0.0
 
     if top1 < tau:
-       
         log_call(
+            model=None,
             question=question,
+            retrieved=[cid for cid, _, _ in hits],
             status="unknown",
             layer="threshold",
             top1=top1,
-            retrieved=len(hits),
             input_tokens=0,
             output_tokens=0,
+            ms=0,
         )
-        
         return {
             "status": "unknown",
             "answer": "",

@@ -2,9 +2,7 @@ import argparse
 
 from dotenv import load_dotenv
 
-from nimbo.answer import answer
-from nimbo.retrieve import retrieve
-
+from nimbo.pipeline import run
 
 def main():
     load_dotenv()  # lê o .env para o ambiente
@@ -12,10 +10,10 @@ def main():
     parser.add_argument("question")
     args = parser.parse_args()
 
-    hits = retrieve(args.question)
-    for cid, score, _ in hits:
-        print(f"  {score:.3f}  {cid}")
-    result = answer(args.question, hits)
+
+    result = run(args.question)
+    print(result["hits"])
+    print(f"[{result['status']}] camada={result.get('layer')}")
     print(f"\n[{result['status']}] {result['answer']}")
     print("Fontes:", ", ".join(result["citations"]) or "nenhuma")
 

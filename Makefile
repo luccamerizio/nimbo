@@ -6,3 +6,6 @@ ask:
 
 test:
 	python -m pytest -q
+
+golden-check:
+	python eval/validate.py

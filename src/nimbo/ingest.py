@@ -77,3 +77,26 @@ def chunk_document(path: Path) -> list[dict]:
             lines.append(line)
     flush()
     return chunks
+
+def main():
+    import numpy as np
+    from nimbo.embed import embed_passages
+
+    chunks = []
+    for path in sorted(CORPUS_DIR.glob("*.md")):
+        chunks.extend(chunk_document(path))
+
+    ids = [c["id"] for c in chunks]
+    assert len(ids) == len(set(ids)), "ids duplicados!"
+
+    DATA_DIR.mkdir(exist_ok=True)
+    (DATA_DIR / "chunks.json").write_text(
+        json.dumps(chunks, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    vectors = embed_passages([c["text"] for c in chunks])
+    np.save(DATA_DIR / "embeddings.npy", vectors)
+    print(f"{len(chunks)} chunks, matriz {vectors.shape}")
+
+
+if __name__ == "__main__":
+    main()

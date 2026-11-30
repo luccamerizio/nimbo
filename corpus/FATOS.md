@@ -12,5 +12,3 @@
 12. Importa cerca de 10 mil tickets por hora. Você pode continuar usando o Nimbo durante o processo.
 13. Integração com o Slack está disponível nos planos Starter, Pro e Enterprise.
 14. Apenas plano Enterprise tem integração com Salesforce
-15. O Nimbo não cobra por mensagem de WhatsApp, mas a Meta sim
-

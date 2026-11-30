@@ -4,6 +4,7 @@ src/nimbo/answer.py
 src/nimbo/ask.py
 src/nimbo/embed.py
 src/nimbo/ingest.py
+src/nimbo/rascunho.py
 src/nimbo/retrieve.py
 src/nimbo.egg-info/PKG-INFO
 src/nimbo.egg-info/SOURCES.txt

@@ -2,7 +2,7 @@
 {"id": "q02", "question": "Integração com Slack está disponível no plano Starter?", "type": "factual", "expected_answer": "Sim", "expected_chunk_ids": ["integracao-slack#disponibilidade"], "notes": ""}
 {"id": "q03", "question": "Existe limite de tickets no plano Pro?", "type": "factual", "expected_answer": "Sim, 10.000 por mês", "expected_chunk_ids": ["limites-de-uso#volume-de-tickets"], "notes": ""}
 {"id": "q04", "question": "Qual o tamanho máximo de um anexo?", "type": "factual", "expected_answer": "25mb", "expected_chunk_ids": ["limites-de-uso#tamanho-de-anexos"], "notes": ""}
-{"id": "q05", "question": "Como é cobrado excesso de armazenamento?", "type": "factual", "expected_answer": "R$ 0,10 cada ticket excedente", "expected_chunk_ids": ["limites-de-uso#o-que-acontece-ao-exceder"], "notes": ""}
+{"id": "q05", "question": "Quanto é cobrado por ticket que excede o limite do plano?", "type": "factual", "expected_answer": "R$ 0,10 cada ticket excedente", "expected_chunk_ids": ["limites-de-uso#o-que-acontece-ao-exceder"], "notes": ""}
 {"id": "q06", "question": "Plano Starter tem integração com WhatsApp?", "type": "factual", "expected_answer": "Não", "expected_chunk_ids": ["integracao-whatsapp#requisitos"], "notes": ""}
 {"id": "q07", "question": "Quais as opções disponíveis de exclusão automática de ticket?", "type": "factual", "expected_answer": "90, 180 ou 365 dias", "expected_chunk_ids": ["lgpd-e-protecao-de-dados#retencao"], "notes": ""}
 {"id": "q08", "question": "Qual o limite de requisições de API no plano Enterprise?", "type": "factual", "expected_answer": "1.200 req/min", "expected_chunk_ids": ["limites-da-api#requisicoes-por-minuto"], "notes": ""}

@@ -3,13 +3,14 @@ import time
 from datetime import datetime, timezone
 
 from nimbo.answer import answer, log_call
-from nimbo.retrieve import retrieve
+from nimbo.retrieve import retrieve, retrieve_hybrid
 
 
-def run(question: str) -> dict:
+def run(question: str, config: str = "vector") -> dict:
     tau = float(os.getenv("NIMBO_TAU", "0.845"))
-    hits = retrieve(question)
-    top1 = hits[0][1] if hits else 0.0
+    vector_hits = retrieve(question)
+    top1 = vector_hits[0][1] if vector_hits else 0.0
+    hits = retrieve_hybrid(question) if config == "hybrid" else vector_hits
 
     if top1 < tau:
         log_call(

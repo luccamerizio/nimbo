@@ -51,7 +51,7 @@ def answer(question: str, hits) -> dict:
         output_tokens=response.usage.output_tokens,
         ms=ms,
     )
-    return {"status": status, "answer": result.answer, "citations": result.citations}
+    return {"status": status, "answer": result.answer, "citations": result.citations, "input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens, "ms": ms}
 
 def log_call(**entry):
     entry = {"ts": datetime.now(timezone.utc).isoformat(), **entry}

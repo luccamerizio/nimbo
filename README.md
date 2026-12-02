@@ -19,7 +19,7 @@ flowchart LR
 ```bash
 pip install -r requirements.txt && pip install -e .
 cp .env.example .env   # add your ANTHROPIC_API_KEY
-make ingest && make ask Q="How long do refunds take?"
+make ingest && make ask Q="Em quanto tempo recebo o estorno do reembolso?"
 ```
 
 ## Evaluation
@@ -47,7 +47,7 @@ None of the 6 per-config errors was a generation error: with the right chunk in 
 - **Fictional corpus, ~25 documents.** The knowledge base is small and invented, so the documents are short, clean and rarely contradict each other. Real support content is longer, messier and goes stale, so retrieval will be harder than what these numbers show.
 - **Golden set of 30 questions, written by the author.** One question is worth about 3 points, and run-to-run model variation (1-2 cases) is already comparable to the gap between configs. Because I wrote the questions after reading the chunks, they probably match how I read the corpus. q05 was a bug of exactly this kind.
 - **The judge is from the same model family as the model being judged.** Haiku 5.5 generates the answers and Sonnet 5.5 judges them. It is a stronger model, but both are Claude models, so they may share biases and the judge may favor phrasing that looks like its own. Accuracy may be overstated, and the verdicts were not checked against a model from another vendor.
-- **Portuguese only.** Questions, documents and the BM25 tokenizer (accent stripping and a Portuguese stopword list) are all in Portuguese. I did not test other languages, and the retrieval and "I don't know" behavior may not carry over.
+- **Evaluated in Portuguese only.** Questions, documents and the BM25 tokenizer (accent stripping and a Portuguese stopword list) are all in Portuguese, and so is the calibration of tau. The embedding model is multilingual, so other languages may work, but I did not test them, and the retrieval and "I don't know" behavior may not carry over. Ask questions in Portuguese.
 - **τ was calibrated on a very small set.** The "I don't know" threshold (0.845) was chosen from 8 questions: the lowest in-scope score was 0.869 and the highest off-topic score was 0.844, so the margin is thin. It is also sensitive in practice: q05 passed the threshold with a score of 0.846. A few more questions could move τ, and it should be re-tuned whenever the embedding model or the corpus changes.
 - **No reranking.** Results come straight from vector search (or vector + BM25 fusion). When the right chunk is ranked 12th, as in q12, it never reaches the model. A reranker is the most obvious next step.
 - **The citation guard does not catch a wrong claim with a correct citation.** It checks that the cited chunk id is real and was retrieved, not that the chunk supports the sentence. An answer can state a wrong value and still cite the right chunk, and the guard will accept it. Only the judge can catch that, and only on the golden set.

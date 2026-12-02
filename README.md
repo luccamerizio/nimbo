@@ -26,7 +26,7 @@ make ingest && make ask Q="How long do refunds take?"
 
 - Golden set: 30 hand-written questions (12 single-doc, 6 multi-doc, 4 paraphrases, 8 unanswerable), frozen before the first eval run.
 - Metrics: recall@5, answer accuracy (LLM judge), correct "I don't know", false "I don't know", citation validity, cost, p50/p95 latency.
-- Judge: binary rubric, agreement with my manual labels: X/10.
+- Judge: binary rubric, agreement with my manual labels: 8/10.
 
 ## Results
 
